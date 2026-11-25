@@ -75,67 +75,6 @@ the tutorials.
 
 The notebooks are stored with their outputs, so they can be read on GitHub without running them.
 
-## The model
-
-**Populations.** We start from the EMRI populations around non-spinning MBHs of Mancieri et al.,
-which were evolved from nuclear star cluster Monte Carlo simulations and weighted with a Fokker–Planck model of
-the cluster (data on [Zenodo](https://zenodo.org/records/17882705)). The initial conditions are moved to Kerr
-spacetime by accounting for the shift of the separatrix. Each system is then evolved to plunge with the
-[FastEMRIWaveforms](https://github.com/BlackHolePerturbationToolkit/FastEMRIWaveforms) (`few`) package:
-equatorial orbits use the PN5 trajectory followed by `KerrEccEqFlux`, and inclined orbits use PN5 all the way
-to plunge (Sec. II B of the paper).
-
-**Training grid.** The fit is built on these simulated configurations:
-
-| parameter | nodes |
-|---|---|
-| $q = m_2/m_1$ | $10^{-3}$, $10^{-4}$, $3.3\times10^{-5}$, $10^{-5}$, $2.5\times10^{-6}$ ($m_1 = 10^4,\ 10^5,\ 3\times10^5,\ 10^6,\ 4\times10^6\,M_\odot$; $m_2 = 10\,M_\odot$) |
-| $a$ | $0, 0.05, \dots, 0.8$ (17 values) |
-| $x_I=\cos i$ | $\pm1,\ \pm0.75,\ \pm0.5,\ \pm0.25$ |
-
-**Fit.** At every node the weighted distribution of $e_f$ is fitted with
-
-$$\mathcal{B}(e;\alpha,\gamma)=\frac{\Gamma(\alpha+\gamma)}{\Gamma(\alpha)\Gamma(\gamma)}\,e^{\alpha-1}(1-e)^{\gamma-1}.$$
-
-The fit maximises the likelihood for $q\le10^{-4}$. For $q=10^{-3}$, where the distribution has a narrow
-peak, it instead fits the weighted empirical cumulative distribution by least squares. The two shape parameters
-are then interpolated linearly in $(a,\ x_I,\ \log_{10}m_1)$. In the code the second parameter is called `beta`
-(it is $\gamma$ in the paper).
-
-**Conventions.**
-* $q=m_2/m_1$ with the secondary fixed at $m_2=10\,M_\odot$ by the source populations.
-* $0\le a\le0.8$, and the sense of the orbit is carried by $x_I$: $x_I>0$ is prograde and $x_I<0$ retrograde.
-  The paper's shorthand "$a=-0.8$" means $(a, x_I)=(0.8, -1)$.
-
-**Range of validity.**
-* The model covers $2.5\times10^{-6}\le q\le10^{-3}$, $0\le a\le0.8$ and $0.25\le|x_I|\le1$.
-* The upper spin limit comes from `few`: prograde shifted systems start too eccentric to be evolved beyond
-  $a\simeq0.8$.
-* Nearly polar orbits were not simulated.
-* `BetaFit` warns when asked for anything outside this range; it then extrapolates linearly, or interpolates
-  across the polar gap.
-
-## Validation
-
-The fit was tested on **90 populations it has never seen**: spins $a=0.08,\ 0.48,\ 0.78$, inclinations
-$x_I=\pm1,\ \pm0.6,\ \pm0.35$, and the five mass ratios. Each interpolated distribution is compared with its
-population through a one-sample Kolmogorov–Smirnov test that accounts for the weights. The test uses the
-effective sample size $n_\mathrm{eff}=(\sum_i w_i)^2/\sum_i w_i^2$, and the significance level is $0.05$.
-
-<p align="center">
-  <img src="figures/ks_pvalues.png" width="60%" alt="Map of K–S p-values for the 90 validation populations">
-</p>
-
-| $q$ | $10^{-3}$ | $10^{-4}$ | $3.3\times10^{-5}$ | $10^{-5}$ | $2.5\times10^{-6}$ |
-|---|---|---|---|---|---|
-| mean p-value | 0.00 | 0.02 | 0.08 | 0.19 | 0.06 |
-| mean $n_\mathrm{eff}$ | 3225 | 4830 | 2967 | 2083 | 3923 |
-
-For $q\le3.3\times10^{-5}$ the interpolated distributions are statistically indistinguishable from the
-simulated ones. At $q=10^{-3}$, and at $q=10^{-4}$ in most configurations, the test rejects the fit, although
-the fit still follows the data closely. The p-value depends on the sample size, so the model can still stand in
-for the simulations when only a few thousand draws are needed; tutorial 2 gives this number for each mass ratio.
-
 ## Repository layout
 
 ```
