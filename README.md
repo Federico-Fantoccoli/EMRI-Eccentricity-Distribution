@@ -147,11 +147,41 @@ If you use the distributions or the code, please cite the paper:
 }
 ```
 
-Please also cite the works of Mancieri et al. that provide the Schwarzschild populations, and
-FastEMRIWaveforms, as listed in the paper.
+Please also cite the works of Mancieri et al. that provide the Schwarzschild populations (available on [Zenodo](https://doi.org/10.5281/zenodo.17882705)),
+and [FastEMRIWaveforms](https://github.com/BlackHolePerturbationToolkit/FastEMRIWaveforms), as listed in the paper.
+
+```bibtex
+@article{Mancieri:2025cmx,
+    author = "Mancieri, Davide and Broggi, Luca and Vinciguerra, Morgan and Sesana, Alberto and Bonetti, Matteo",
+    title = "{Eccentricity distribution of extreme mass ratio inspirals}",
+    eprint = "2509.02394",
+    archivePrefix = "arXiv",
+    primaryClass = "astro-ph.HE",
+    doi = "10.1103/vq2j-kbhs",
+    journal = "Phys. Rev. D",
+    volume = "113",
+    number = "4",
+    pages = "043062",
+    year = "2026"
+}
+```
+```bibtex
+@article{Mancieri:2024sfy,
+    author = "Mancieri, Davide and Broggi, Luca and Bonetti, Matteo and Sesana, Alberto",
+    title = "{Hanging on the cliff: Extreme mass ratio inspiral formation with local two-body relaxation and post-Newtonian dynamics}",
+    eprint = "2409.09122",
+    archivePrefix = "arXiv",
+    primaryClass = "astro-ph.HE",
+    doi = "10.1051/0004-6361/202452306",
+    journal = "Astron. Astrophys.",
+    volume = "694",
+    pages = "A272",
+    year = "2025"
+}
+```
 
 ## Authors
 
-Federico Fantoccoli (Max Planck Institute for Gravitational Physics, Potsdam), Davide Mancieri, Luca Broggi
-(Università di Milano-Bicocca and INFN), Jonathan R. Gair (Max Planck Institute for Gravitational Physics).
+Federico Fantoccoli (Max Planck Institute for Gravitational Physics, Potsdam), Davide Mancieri (University of Trento, University of Milano-Bicocca),
+Luca Broggi (University of Milano-Bicocca), Jonathan R. Gair (Max Planck Institute for Gravitational Physics, Potsdam).
 Questions and bug reports are welcome as [GitHub issues](https://github.com/Federico-Fantoccoli/EMRI-Eccentricity-Distribution/issues).
